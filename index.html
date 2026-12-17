@@ -37,7 +37,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Caveat+Brush&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/style.css?v=20261217b">
 
 <script type="application/ld+json">
 {
@@ -151,23 +151,24 @@
 </script>
 </head>
 <body>
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
 
 <header class="top">
  <div class="in">
-  <a class="logo" href="#topo"><img src="img/ofertaman-logomarca.webp" alt="Ofertaman" width="1536" height="1024"></a>
-  <nav class="pills" aria-label="Seções">
-   <a href="#topo" class="on">Início</a>
+  <a class="logo" href="#topo"><img src="img/ofertaman-logomarca.webp" alt="Ofertaman, voltar ao início" width="1536" height="1024"></a>
+  <nav class="pills" aria-label="Seções da página">
+   <a href="#topo" class="on" aria-current="location">Início</a>
    <a href="#vitrine">Ofertas</a>
    <a href="#como">Como funciona</a>
    <a href="#duvidas">Dúvidas</a>
   </nav>
   <a class="cta sm go" href="https://chat.whatsapp.com/FfWweKCp7Et1UQgthsBuK5?s=cl&amp;p=i&amp;iam=2" target="_blank" rel="noopener">
    <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>
-   Entrar grátis</a>
+   Entrar grátis<span class="sr-only"> (abre o WhatsApp em nova aba)</span></a>
  </div>
 </header>
 
-<main>
+<main id="conteudo" tabindex="-1">
 <section class="band hero" id="topo">
  <div class="in">
   <div class="copy">
@@ -177,7 +178,7 @@
    <div class="act">
     <a class="cta big go" href="https://chat.whatsapp.com/FfWweKCp7Et1UQgthsBuK5?s=cl&amp;p=i&amp;iam=2" target="_blank" rel="noopener">
      <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>
-     Quero entrar no grupo</a>
+     Quero entrar no grupo<span class="sr-only"> (abre o WhatsApp em nova aba)</span></a>
     <a class="peek" href="#vitrine">
      <span class="dot"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
      <span><b>Ver ofertas recentes</b><small>O que já passou no grupo</small></span>
@@ -185,20 +186,20 @@
    </div>
    <div class="perks-wrap">
     <ul class="perks">
-     <li><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12v8H4v-8M2 7h20v5H2zM12 20V7M12 7H8a2.5 2.5 0 1 1 0-5c3 0 4 5 4 5zM12 7h4a2.5 2.5 0 1 0 0-5c-3 0-4 5-4 5z"/></svg></span><span><b>Grátis</b>para sempre</span></li>
-     <li><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></span><span><b>Só admins</b>postam</span></li>
-     <li><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V5h18v4a3 3 0 0 0 0 6v4H3v-4a3 3 0 0 0 0-6z"/><path d="M9 15l6-6"/></svg></span><span><b>Cupons</b>testados</span></li>
-     <li><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10"/></svg></span><span><b>Sai</b>quando quiser</span></li>
+     <li><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12v8H4v-8M2 7h20v5H2zM12 20V7M12 7H8a2.5 2.5 0 1 1 0-5c3 0 4 5 4 5zM12 7h4a2.5 2.5 0 1 0 0-5c-3 0-4 5-4 5z"/></svg></span><span><b>Grátis</b> para sempre</span></li>
+     <li><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></span><span><b>Só admins</b> postam</span></li>
+     <li><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V5h18v4a3 3 0 0 0 0 6v4H3v-4a3 3 0 0 0 0-6z"/><path d="M9 15l6-6"/></svg></span><span><b>Cupons</b> testados</span></li>
+     <li><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10"/></svg></span><span><b>Sai</b> quando quiser</span></li>
     </ul>
    </div>
-   <p class="stores">Ofertas de <b>Shopee</b><b>Amazon</b><b>Mercado Livre</b></p>
+   <p class="stores">Ofertas de <b>Shopee</b><span class="sr-only">,</span> <b>Amazon</b><span class="sr-only"> e</span> <b>Mercado Livre</b></p>
   </div>
 
   <div class="phone">
    <div class="halo" aria-hidden="true"></div>
    <div class="podium" aria-hidden="true"></div>
-   <div class="sticker"><span>até<big>-60%</big></span></div>
-   <div class="dev" aria-label="Exemplo de mensagens do grupo">
+   <div class="sticker"><span>até <big>-60%</big></span></div>
+   <div class="dev" role="img" aria-label="Celular mostrando o grupo Ofertaman no WhatsApp com ofertas chegando: iPhone, air fryer, Smart TV e outros produtos com o preço antigo riscado e o preço novo">
     <img class="frame" src="img/iphone-mock.png" alt="" width="720" height="1359" fetchpriority="high">
     <div class="scr">
      <div class="sb" aria-hidden="true"><span>9:41</span><svg viewBox="0 0 64 16"><path fill="currentColor" d="M2 11h3v4H2zM7 8h3v7H7zM12 5h3v10h-3zM17 2h3v13h-3z"/><rect x="34" y="2.5" width="25" height="11" rx="3" fill="none" stroke="currentColor" stroke-width="1.4" opacity=".6"/><rect x="36" y="4.5" width="18" height="7" rx="1.5" fill="currentColor"/><path d="M61 6v4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" opacity=".6"/></svg></div>
@@ -230,18 +231,18 @@
   <header class="head">
    <h2>Olha o que já passou pelo grupo</h2>
    <span class="rule" aria-hidden="true"></span>
-   <div class="nav2"><button id="prev" aria-label="Anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button id="next" aria-label="Próximo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
+   <div class="nav2"><button id="prev" type="button" aria-controls="track" aria-label="Ofertas anteriores"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button id="next" type="button" aria-controls="track" aria-label="Próximas ofertas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
   </header>
   <p class="sub">Ofertas e cupons que já mandamos no grupo. Quem estava lá pegou. Quem não estava ficou sabendo depois.</p>
-  <div class="track" id="track" tabindex="0" aria-label="Ofertas que já passaram pelo grupo">
-   <article class="prod"><div class="ph"><img src="img/iphone.webp" alt="iPhone Pro 256GB" loading="lazy" decoding="async" width="640" height="640"><span class="off">-26%</span></div><div class="bd"><h3>iPhone Pro 256GB</h3><s>R$ 9.499</s><span class="nw">R$ 6.999</span></div></article>
-   <article class="prod"><div class="ph"><img src="img/tv.webp" alt="Smart TV 55&quot; 4K Crystal UHD" loading="lazy" decoding="async" width="640" height="640"><span class="off">-33%</span></div><div class="bd"><h3>Smart TV 55&quot; 4K Crystal UHD</h3><s>R$ 3.299</s><span class="nw">R$ 2.199</span></div></article>
-   <article class="prod"><div class="ph"><img src="img/airfryer.webp" alt="Air fryer digital 5L" loading="lazy" decoding="async" width="640" height="640"><span class="off">-54%</span></div><div class="bd"><h3>Air fryer digital 5L</h3><s>R$ 499</s><span class="nw">R$ 229</span></div></article>
-   <article class="prod"><div class="ph"><img src="img/lavaseca.webp" alt="Lava e seca Midea 13kg" loading="lazy" decoding="async" width="640" height="640"><span class="off">-35%</span></div><div class="bd"><h3>Lava e seca Midea 13kg</h3><s>R$ 4.599</s><span class="nw">R$ 2.999</span></div></article>
-   <article class="prod"><div class="ph"><img src="img/perfume.webp" alt="Perfume Durrat Al Aroos 85ml" loading="lazy" decoding="async" width="640" height="640"><span class="off">-50%</span></div><div class="bd"><h3>Perfume Durrat Al Aroos 85ml</h3><s>R$ 299</s><span class="nw">R$ 149</span></div></article>
-   <article class="prod"><div class="ph"><img src="img/harrypotter.webp" alt="Box Harry Potter série completa" loading="lazy" decoding="async" width="640" height="640"><span class="off">-50%</span></div><div class="bd"><h3>Box Harry Potter série completa</h3><s>R$ 359</s><span class="nw">R$ 179</span></div></article>
-   <article class="prod"><div class="ph"><img src="img/camiseta.webp" alt="Camiseta Emporio Armani" loading="lazy" decoding="async" width="640" height="640"><span class="off">-50%</span></div><div class="bd"><h3>Camiseta Emporio Armani</h3><s>R$ 899</s><span class="nw">R$ 449</span></div></article>
-   <article class="prod"><div class="ph"><img src="img/bike.webp" alt="Bike elétrica fat GTS M1" loading="lazy" decoding="async" width="640" height="640"><span class="off">-33%</span></div><div class="bd"><h3>Bike elétrica fat GTS M1</h3><s>R$ 8.999</s><span class="nw">R$ 5.990</span></div></article>
+  <div class="track" id="track" tabindex="0" role="region" aria-roledescription="carrossel" aria-label="Ofertas que já passaram pelo grupo. Use as setas do teclado para navegar.">
+   <article class="prod"><div class="ph"><img src="img/iphone.webp" alt="iPhone Pro 256GB" loading="lazy" decoding="async" width="640" height="640"><span class="off"><span aria-hidden="true">-26%</span><span class="sr-only">desconto de 26%</span></span></div><div class="bd"><h3>iPhone Pro 256GB</h3><s><span class="sr-only">de </span>R$ 9.499</s> <span class="nw"><span class="sr-only">por </span>R$ 6.999</span></div></article>
+   <article class="prod"><div class="ph"><img src="img/tv.webp" alt="Smart TV 55&quot; 4K Crystal UHD" loading="lazy" decoding="async" width="640" height="640"><span class="off"><span aria-hidden="true">-33%</span><span class="sr-only">desconto de 33%</span></span></div><div class="bd"><h3>Smart TV 55&quot; 4K Crystal UHD</h3><s><span class="sr-only">de </span>R$ 3.299</s> <span class="nw"><span class="sr-only">por </span>R$ 2.199</span></div></article>
+   <article class="prod"><div class="ph"><img src="img/airfryer.webp" alt="Air fryer digital 5L" loading="lazy" decoding="async" width="640" height="640"><span class="off"><span aria-hidden="true">-54%</span><span class="sr-only">desconto de 54%</span></span></div><div class="bd"><h3>Air fryer digital 5L</h3><s><span class="sr-only">de </span>R$ 499</s> <span class="nw"><span class="sr-only">por </span>R$ 229</span></div></article>
+   <article class="prod"><div class="ph"><img src="img/lavaseca.webp" alt="Lava e seca Midea 13kg" loading="lazy" decoding="async" width="640" height="640"><span class="off"><span aria-hidden="true">-35%</span><span class="sr-only">desconto de 35%</span></span></div><div class="bd"><h3>Lava e seca Midea 13kg</h3><s><span class="sr-only">de </span>R$ 4.599</s> <span class="nw"><span class="sr-only">por </span>R$ 2.999</span></div></article>
+   <article class="prod"><div class="ph"><img src="img/perfume.webp" alt="Perfume Durrat Al Aroos 85ml" loading="lazy" decoding="async" width="640" height="640"><span class="off"><span aria-hidden="true">-50%</span><span class="sr-only">desconto de 50%</span></span></div><div class="bd"><h3>Perfume Durrat Al Aroos 85ml</h3><s><span class="sr-only">de </span>R$ 299</s> <span class="nw"><span class="sr-only">por </span>R$ 149</span></div></article>
+   <article class="prod"><div class="ph"><img src="img/harrypotter.webp" alt="Box Harry Potter série completa" loading="lazy" decoding="async" width="640" height="640"><span class="off"><span aria-hidden="true">-50%</span><span class="sr-only">desconto de 50%</span></span></div><div class="bd"><h3>Box Harry Potter série completa</h3><s><span class="sr-only">de </span>R$ 359</s> <span class="nw"><span class="sr-only">por </span>R$ 179</span></div></article>
+   <article class="prod"><div class="ph"><img src="img/camiseta.webp" alt="Camiseta Emporio Armani" loading="lazy" decoding="async" width="640" height="640"><span class="off"><span aria-hidden="true">-50%</span><span class="sr-only">desconto de 50%</span></span></div><div class="bd"><h3>Camiseta Emporio Armani</h3><s><span class="sr-only">de </span>R$ 899</s> <span class="nw"><span class="sr-only">por </span>R$ 449</span></div></article>
+   <article class="prod"><div class="ph"><img src="img/bike.webp" alt="Bike elétrica fat GTS M1" loading="lazy" decoding="async" width="640" height="640"><span class="off"><span aria-hidden="true">-33%</span><span class="sr-only">desconto de 33%</span></span></div><div class="bd"><h3>Bike elétrica fat GTS M1</h3><s><span class="sr-only">de </span>R$ 8.999</s> <span class="nw"><span class="sr-only">por </span>R$ 5.990</span></div></article>
   </div>
   <p class="small">Preços ilustrativos. Os valores mudam todo dia e variam por loja.</p>
  </div>
@@ -264,7 +265,7 @@
   <div class="punch">
    <div class="halo" aria-hidden="true"></div>
    <p>Você não precisa virar caçador de promoção. <em class="hand">Só precisa estar lá</em> quando ela aparece.</p>
-   <a class="cta go" href="https://chat.whatsapp.com/FfWweKCp7Et1UQgthsBuK5?s=cl&amp;p=i&amp;iam=2" target="_blank" rel="noopener">Entrar agora, é grátis</a>
+   <a class="cta go" href="https://chat.whatsapp.com/FfWweKCp7Et1UQgthsBuK5?s=cl&amp;p=i&amp;iam=2" target="_blank" rel="noopener">Entrar agora, é grátis<span class="sr-only"> (abre o WhatsApp em nova aba)</span></a>
   </div>
  </div>
 </section>
@@ -299,10 +300,10 @@
   </header>
   <p class="sub">Veja o tipo de diferença que aparece quando você compra no momento certo, com o cupom certo.</p>
   <div class="rows" id="rows">
-   <div class="row"><h3>Lava e seca Midea 13kg</h3><div class="bars"><div class="b full" style="width:100%"><span>Preço normal</span><span>R$ 4.599</span></div><div class="b deal" style="width:65%"><span>No grupo</span><span>-35%</span></div></div></div>
-   <div class="row"><h3>Bike elétrica fat GTS M1</h3><div class="bars"><div class="b full" style="width:100%"><span>Preço normal</span><span>R$ 8.999</span></div><div class="b deal" style="width:67%"><span>No grupo</span><span>-33%</span></div></div></div>
-   <div class="row"><h3>Perfume Durrat Al Aroos 85ml</h3><div class="bars"><div class="b full" style="width:100%"><span>Preço normal</span><span>R$ 299</span></div><div class="b deal" style="width:50%"><span>No grupo</span><span>-50%</span></div></div></div>
-   <div class="row"><h3>Box Harry Potter série completa</h3><div class="bars"><div class="b full" style="width:100%"><span>Preço normal</span><span>R$ 359</span></div><div class="b deal" style="width:50%"><span>No grupo</span><span>-50%</span></div></div></div>
+   <div class="row"><h3>Lava e seca Midea 13kg</h3><div class="bars"><div class="b full" style="width:100%"><span>Preço normal</span><span>R$ 4.599</span></div><div class="b deal" style="width:65%"><span>No grupo</span><span><span aria-hidden="true">-35%</span><span class="sr-only">35% mais barato</span></span></div></div></div>
+   <div class="row"><h3>Bike elétrica fat GTS M1</h3><div class="bars"><div class="b full" style="width:100%"><span>Preço normal</span><span>R$ 8.999</span></div><div class="b deal" style="width:67%"><span>No grupo</span><span><span aria-hidden="true">-33%</span><span class="sr-only">33% mais barato</span></span></div></div></div>
+   <div class="row"><h3>Perfume Durrat Al Aroos 85ml</h3><div class="bars"><div class="b full" style="width:100%"><span>Preço normal</span><span>R$ 299</span></div><div class="b deal" style="width:50%"><span>No grupo</span><span><span aria-hidden="true">-50%</span><span class="sr-only">50% mais barato</span></span></div></div></div>
+   <div class="row"><h3>Box Harry Potter série completa</h3><div class="bars"><div class="b full" style="width:100%"><span>Preço normal</span><span>R$ 359</span></div><div class="b deal" style="width:50%"><span>No grupo</span><span><span aria-hidden="true">-50%</span><span class="sr-only">50% mais barato</span></span></div></div></div>
   </div>
   <p class="small">Exemplos ilustrativos. Os preços e descontos mudam todo dia e variam por loja.</p>
  </div>
@@ -367,11 +368,11 @@
    <p class="lead">Ofertas relâmpago acabam em minutos. Quem está no grupo fica sabendo primeiro.</p>
    <a class="cta big go" href="https://chat.whatsapp.com/FfWweKCp7Et1UQgthsBuK5?s=cl&amp;p=i&amp;iam=2" target="_blank" rel="noopener">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>
-    Entrar no grupo grátis</a>
+    Entrar no grupo grátis<span class="sr-only"> (abre o WhatsApp em nova aba)</span></a>
    <p class="fine">Grátis, sem spam e você sai quando quiser.</p>
    </div>
    <figure class="qr">
-    <a class="go" href="https://chat.whatsapp.com/FfWweKCp7Et1UQgthsBuK5?s=cl&amp;p=i&amp;iam=2" target="_blank" rel="noopener"><img src="img/qrcode-grupo-clube-da-promo.png" alt="QR code do convite do grupo Ofertaman no WhatsApp" width="284" height="290" loading="lazy"></a>
+    <a class="go" href="https://chat.whatsapp.com/FfWweKCp7Et1UQgthsBuK5?s=cl&amp;p=i&amp;iam=2" target="_blank" rel="noopener"><img src="img/qrcode-grupo-clube-da-promo.png" alt="QR code do convite do grupo Ofertaman no WhatsApp (abre em nova aba)" width="284" height="290" loading="lazy"></a>
     <figcaption><b>Está no computador?</b>Aponte a câmera do celular para entrar no grupo.</figcaption>
    </figure>
   </div>
@@ -389,9 +390,9 @@
  </div>
 </footer>
 
-<div class="dock"><a class="cta go" href="https://chat.whatsapp.com/FfWweKCp7Et1UQgthsBuK5?s=cl&amp;p=i&amp;iam=2" target="_blank" rel="noopener">Entrar no grupo grátis</a></div>
+<div class="dock"><a class="cta go" href="https://chat.whatsapp.com/FfWweKCp7Et1UQgthsBuK5?s=cl&amp;p=i&amp;iam=2" target="_blank" rel="noopener">Entrar no grupo grátis<span class="sr-only"> (abre o WhatsApp em nova aba)</span></a></div>
 
 <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
-<script defer src="js/script.js"></script>
+<script defer src="js/script.js?v=20261217b"></script>
 </body>
 </html>

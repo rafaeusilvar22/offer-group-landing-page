@@ -30,6 +30,7 @@ node -e "new Function(require('fs').readFileSync('js/script.js','utf8'))"   # qu
 - `a33ce24e159a8ba5101689d851e537ad.txt` at the root is the IndexNow key file (its content is the key). Keep it.
 - `404.html` uses root-absolute paths (`/css/...`, `/img/...`) because hosts serve it from any URL depth.
 - Products appear in the showcase HTML and, separately, in `chatMsgs` in `script.js` (the phone chat messages).
+- Cache-busting: `css/style.css?v=…` and `js/script.js?v=…` in `index.html` (CSS also in `404.html`). Bump the date whenever CSS or JS changes, or phones mix new HTML with cached old CSS (e.g. `.sr-only` text showing).
 - Prices are illustrative. Never add `Product`/`Offer` structured data for them.
 
 **Phone mock (hero).**
@@ -41,6 +42,12 @@ node -e "new Function(require('fs').readFileSync('js/script.js','utf8'))"   # qu
 **Animation guards.**
 - All GSAP code runs only when `window.gsap` exists and `prefers-reduced-motion` is not set. CSS also disables animations under reduced motion.
 - The scroll-reveal selector excludes `.hero` on purpose: GSAP `from()` tweens on hero elements would conflict with the `.rv` opacity/transform.
+
+**Accessibility (target WCAG 2.2 AA).**
+- Visual-only text has a screen-reader twin: `.sr-only` spans give "(abre o WhatsApp em nova aba)" on every text `.go` link, "desconto de N%" for `.off` badges, "de/por" for prices and "N% mais barato" for comparison bars. Copy those patterns when adding items. `.sr-only` is `position:absolute`, so its parent block must be positioned (`.prod`, `.row`, `.b`, `.stores` are): otherwise, once the `.rv` reveal transform is removed, it escapes the carousel, widens the page on phones and stretches the fixed `.dock` button.
+- The phone mock `.dev` is `role="img"` with one `aria-label`, so the looping chat is not read aloud. Update the label if the chat products change.
+- The "Pausar animações" button (`.motion`, created in JS inside `.note`) toggles `html.still`: CSS stops every animation, GSAP's global timeline pauses and the carousel stops auto-advancing. The choice is saved in `localStorage` (`ofertaman-still`). If it is on at load, the GSAP phone/intro never starts and the HTML fallback chat stays. Any new animation must stop under both `html.still` and `prefers-reduced-motion`.
+- The pill nav sets `aria-current="location"` on the visible section's link. The skip link `.skip` targets `<main id="conteudo">`.
 
 **Brand guide (given by the owner).**
 - Slogan: "O herói dos bons preços!". It appears next to the mascot in the `#como` panel, in the footer, in the JSON-LD `slogan` and in `og-image.jpg`.

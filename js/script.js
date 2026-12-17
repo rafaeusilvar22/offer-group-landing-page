@@ -31,9 +31,36 @@
   ['camiseta','LIQUIDAÇÃO','Camiseta Emporio Armani',899,449,'Tamanhos P ao GG'],
   ['bike','RELÂMPAGO · 1 HORA','Bike elétrica fat GTS M1',8999,5990,'10x sem juros']
  ];
+ /* botão "Pausar animações" (WCAG 2.2.2): congela GSAP, CSS e carrossel; a escolha fica salva */
+ const root = document.documentElement;
+ let still = false;
+ try { still = localStorage.getItem('ofertaman-still') === '1'; } catch (e) {}
+ const setStill = on => {
+  still = on;
+  root.classList.toggle('still', on);
+  if (on) { intro.forEach(t => t.progress(1)); if (window.gsap) gsap.globalTimeline.pause(); }
+  else { if (window.gsap) gsap.globalTimeline.resume(); startPhone(); }
+  if (motionBtn) { motionBtn.textContent = on ? 'Retomar animações' : 'Pausar animações'; motionBtn.setAttribute('aria-pressed', on); }
+  try { localStorage.setItem('ofertaman-still', on ? '1' : '0'); } catch (e) {}
+ };
+ let motionBtn = null;
+ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const note = document.querySelector('.note');
+  if (note) {
+   motionBtn = document.createElement('button');
+   motionBtn.type = 'button';
+   motionBtn.className = 'motion';
+   motionBtn.onclick = () => setStill(!still);
+   note.append(' ', motionBtn);
+  }
+ }
+
  const chatEl = document.querySelector('.chat');
  const phoneCalm = matchMedia('(prefers-reduced-motion: reduce)').matches;
- if (window.gsap && chatEl && !phoneCalm) {
+ let phoneOn = false, intro = [];
+ const startPhone = () => {
+  if (phoneOn || !window.gsap || !chatEl || phoneCalm) return;
+  phoneOn = true;
   const dev = document.querySelector('.dev');
   const sub = document.querySelector('.bar small');
   const subTxt = sub.textContent;
@@ -80,14 +107,14 @@
   /* abertura: título, sublinhado manuscrito, aro e celular */
   const swoosh = document.querySelector('.hero h1 .hand path');
   const len = swoosh.getTotalLength();
-  gsap.timeline({defaults: {ease: 'power3.out'}})
+  intro.push(gsap.timeline({defaults: {ease: 'power3.out'}})
    .from('.hero .eyebrow, .hero h1, .hero .lead, .hero .act, .hero .perks-wrap, .hero .stores', {y: 26, opacity: 0, duration: .8, stagger: .08})
    .fromTo(swoosh, {strokeDasharray: len, strokeDashoffset: len}, {strokeDashoffset: 0, duration: .7, ease: 'power2.inOut'}, .55)
    .from('.phone > .halo', {scale: .6, opacity: 0, duration: 1.2}, 0)
    .from('.podium', {scaleX: .4, opacity: 0, duration: .9}, .1)
-   .from('.sticker', {scale: 0, rotation: -60, duration: .6, ease: 'back.out(2)'}, .9);
-  gsap.from(dev, {y: 90, opacity: 0, rotation: 9, duration: 1.1, ease: 'power3.out',
-   onComplete: () => gsap.to(dev, {y: -14, rotation: 1, duration: 3, ease: 'sine.inOut', yoyo: true, repeat: -1})});
+   .from('.sticker', {scale: 0, rotation: -60, duration: .6, ease: 'back.out(2)'}, .9));
+  intro.push(gsap.from(dev, {y: 90, opacity: 0, rotation: 9, duration: 1.1, ease: 'power3.out',
+   onComplete: () => gsap.to(dev, {y: -14, rotation: 1, duration: 3, ease: 'sine.inOut', yoyo: true, repeat: -1})}));
 
   (async () => {
    let i = 0, minutes = 8 * 60 + 12;
@@ -112,7 +139,7 @@
     await wait(2.8);
    }
   })();
- }
+ };
 
  /* animações */
  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -130,7 +157,7 @@
   ['mouseenter','focusin','touchstart'].forEach(ev => track.addEventListener(ev, () => hold = true, {passive:true}));
   ['mouseleave','focusout'].forEach(ev => track.addEventListener(ev, () => hold = false));
   setInterval(() => {
-   if (hold || document.hidden) return;
+   if (hold || still || document.hidden) return;
    if (track.scrollLeft + track.clientWidth >= track.scrollWidth - 8) track.scrollTo({left:0, behavior:'smooth'}); else step(1);
   }, 3200);
  }
@@ -142,8 +169,13 @@
   const y = scrollY + innerHeight * .35;
   let cur = secs[0];
   for (const s of secs) if (s.offsetTop <= y) cur = s;
-  pills.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + cur.id));
+  pills.forEach(a => {
+   const on = a.getAttribute('href') === '#' + cur.id;
+   a.classList.toggle('on', on);
+   on ? a.setAttribute('aria-current', 'location') : a.removeAttribute('aria-current');
+  });
  };
  addEventListener('scroll', mark, {passive: true});
+ setStill(still);
  mark();
 }

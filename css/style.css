@@ -100,11 +100,11 @@ img,svg{max-width:100%}
 .msg{background:#fff;border-radius:4px 12px 12px 12px;padding:2.4cqw 3cqw 1.8cqw;font-size:4.4cqw;line-height:1.35;box-shadow:0 1px 1px rgb(0 0 0/.12);max-width:94%;align-self:flex-start;flex:none}
 .msg .tag{display:inline-block;background:var(--navy);color:var(--lime);font:800 3.5cqw/1 var(--display);padding:1.2cqw 2cqw;border-radius:4px;margin-bottom:1.4cqw}
 .msg .pr{display:flex;gap:2.4cqw;align-items:baseline;flex-wrap:wrap;margin-top:1cqw}
-.msg s{color:#888;text-decoration:none;position:relative}
-.msg s::after{content:"";position:absolute;left:-1px;right:-1px;top:55%;height:1.5px;background:#888;transform:scaleX(var(--k,1));transform-origin:left}
+.msg s{color:#6b6b6b;text-decoration:none;position:relative}
+.msg s::after{content:"";position:absolute;left:-1px;right:-1px;top:55%;height:1.5px;background:#6b6b6b;transform:scaleX(var(--k,1));transform-origin:left}
 .msg .nw{display:inline-block;font:800 5.8cqw/1 var(--display);color:#0a7c3e}
 .msg .lk{color:#027eb5;font-size:3.9cqw;word-break:break-word}
-.msg time{display:block;text-align:right;font-size:3.3cqw;color:#999;margin-top:.6cqw}
+.msg time{display:block;text-align:right;font-size:3.3cqw;color:#707070;margin-top:.6cqw}
 .msg.pic{display:grid;grid-template-columns:19cqw minmax(0,1fr);gap:2.6cqw}
 .msg.pic img{width:19cqw;height:19cqw;border-radius:8px;object-fit:contain;background:#fff;border:1px solid #eee}
 .typing{align-self:flex-start;flex:none;background:#fff;border-radius:4px 12px 12px 12px;padding:3.2cqw 4.4cqw;display:flex;gap:1.6cqw;box-shadow:0 1px 1px rgb(0 0 0/.12)}
@@ -277,3 +277,19 @@ html.anim .rv{opacity:0;transform:translateY(28px);transition:opacity .7s ease,t
 html.anim .rv.on{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}html.anim .rv{opacity:1;transform:none}html.anim .rows .b.deal{transform:none}}
 @media(prefers-reduced-motion:reduce) and (max-width:640px){.perks-wrap{overflow:visible;margin-inline:0;-webkit-mask:none;mask:none}.perks{flex-wrap:wrap;width:auto;gap:16px 26px}.perks li{padding-right:0}.perks .clone{display:none}}
+
+/* ===== acessibilidade ===== */
+.sr-only{position:absolute!important;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}
+.skip{position:fixed;left:16px;top:-80px;z-index:100;padding:12px 20px;border-radius:999px;background:var(--lime);color:var(--navy);font-weight:700;text-decoration:none;transition:top .2s}
+.skip:focus{top:12px}
+main:focus{outline:none}
+/* o .sr-only é absoluto: todo bloco que o contém precisa ser posicionado, senão ele escapa do carrossel e alarga a página no celular */
+.prod,.row,.b,.stores,.perks li{position:relative}
+.motion{margin-left:6px;padding:4px 10px;min-height:28px;border-radius:999px;border:1px solid var(--line);background:var(--glass);color:var(--ink);font:500 12.5px/1 Inter,system-ui,sans-serif;cursor:pointer;vertical-align:middle}
+.motion:hover{border-color:var(--lime);color:var(--lime)}
+@media(max-width:640px){html{scroll-padding-bottom:96px}}
+/* "Pausar animações": mesmo efeito de prefers-reduced-motion */
+html.still *{animation:none!important;transition:none!important}
+html.still{scroll-behavior:auto}
+@media(max-width:640px){html.still .perks-wrap{overflow:visible;margin-inline:0;-webkit-mask:none;mask:none}html.still .perks{flex-wrap:wrap;width:auto;gap:16px 26px;transform:none}html.still .perks li{padding-right:0}html.still .perks .clone{display:none}}
+@media(forced-colors:active){.cta,.chip,.pills a,.nav2 button,.motion{border:1px solid ButtonText}.hand svg path{stroke:CanvasText}}
