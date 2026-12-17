@@ -1,0 +1,145 @@
+{
+ /* ===== CONFIGURE AQUI ===== */
+ const LINK_DO_GRUPO = "https://chat.whatsapp.com/FfWweKCp7Et1UQgthsBuK5?s=cl&p=i&iam=2";
+ const NOME = "Ofertaman";
+ /* ========================== */
+
+ for (const a of document.querySelectorAll('.go')) { a.href = LINK_DO_GRUPO; a.target = '_blank'; a.rel = 'noopener'; }
+ for (const b of document.querySelectorAll('.brand')) b.textContent = NOME;
+
+ /* conteúdo (dores, recursos, vitrine, comparativo, categorias, FAQ) fica direto no index.html, para o Google e o Bing lerem */
+ const brl0 = v => 'R$ ' + v.toLocaleString('pt-BR');
+ const track = document.getElementById('track');
+ const step = d => { const c = track.querySelector('.prod'); track.scrollBy({left: d * (c ? c.offsetWidth + 18 : 280), behavior:'smooth'}); };
+ document.getElementById('prev').onclick = () => step(-1);
+ document.getElementById('next').onclick = () => step(1);
+ track.addEventListener('keydown', e => { if (e.key === 'ArrowRight') step(1); if (e.key === 'ArrowLeft') step(-1); });
+
+ /* ===== celular: mensagens chegando (GSAP) ===== */
+ /* [imagem, etiqueta, produto, preço antigo, preço novo, detalhe] — ilustrativos */
+ const chatMsgs = [
+  ['iphone','MENOR PREÇO','iPhone Pro 256GB',9499,6999,'12x sem juros · link na mensagem'],
+  ['airfryer','RELÂMPAGO · 2 HORAS','Air fryer digital 5L',499,229,'Cupom: CASA30'],
+  ['tv','ERRO DE PREÇO?','Smart TV 55" 4K Crystal UHD',3299,2199,'Frete grátis'],
+  ['lavaseca','CUPOM TESTADO','Lava e seca Midea 13kg',4599,2999,'Cupom aplicado no carrinho'],
+  ['perfume','ACHADINHO','Perfume Durrat Al Aroos 85ml',299,149,'Frete grátis'],
+  ['harrypotter','MENOR PREÇO DO ANO','Box Harry Potter série completa',359,179,'Chega amanhã'],
+  ['camiseta','LIQUIDAÇÃO','Camiseta Emporio Armani',899,449,'Tamanhos P ao GG'],
+  ['bike','RELÂMPAGO · 1 HORA','Bike elétrica fat GTS M1',8999,5990,'10x sem juros']
+ ];
+ const chatEl = document.querySelector('.chat');
+ const phoneCalm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+ if (window.gsap && chatEl && !phoneCalm) {
+  const dev = document.querySelector('.dev');
+  const sub = document.querySelector('.bar small');
+  const subTxt = sub.textContent;
+  const wait = s => new Promise(r => gsap.delayedCall(s, r));
+  const hhmm = m => String(Math.floor(m / 60) % 24).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0');
+
+  const bubble = ([f, tag, n, a, b, lk], t) => {
+   const d = document.createElement('div');
+   d.className = 'msg pic';
+   d.innerHTML = `<img src="img/${f}.webp" alt="${n}"><div><span class="tag">${tag}</span><br>${n}
+    <div class="pr"><s>${brl0(a)}</s><span class="nw">${brl0(a)}</span></div>
+    <span class="lk">${lk}</span><time>${t}</time></div>`;
+   return d;
+  };
+  /* FLIP: as mensagens que já estão na tela deslizam para cima em vez de pular */
+  const flip = mutate => {
+   const kids = [...chatEl.children];
+   const before = kids.map(k => k.getBoundingClientRect().top);
+   mutate();
+   kids.forEach((k, i) => {
+    if (!k.isConnected) return;
+    const d = before[i] - k.getBoundingClientRect().top;
+    if (Math.abs(d) > .5) gsap.fromTo(k, {y: d + (+gsap.getProperty(k, 'y') || 0)}, {y: 0, duration: .55, ease: 'power3.out', overwrite: 'auto'});
+   });
+  };
+  const reveal = (msg, a, b) => {
+   const nw = msg.querySelector('.nw'), price = {v: a};
+   return gsap.timeline()
+    .from(msg, {opacity: 0, y: 24, scale: .82, transformOrigin: '0% 100%', duration: .5, ease: 'back.out(1.7)'})
+    .from(msg.querySelector('img'), {scale: 0, rotation: -18, duration: .5, ease: 'back.out(2.2)'}, '-=.3')
+    .from(msg.querySelector('.tag'), {x: -14, opacity: 0, duration: .3, ease: 'power2.out'}, '<')
+    .fromTo(msg.querySelector('s'), {'--k': 0}, {'--k': 1, duration: .35, ease: 'power2.in'}, '+=.15')
+    .to(price, {v: b, duration: 1, ease: 'power3.out', onUpdate: () => nw.textContent = brl0(Math.round(price.v))}, '<.1')
+    .to(nw, {scale: 1.2, transformOrigin: '0% 60%', duration: .16, yoyo: true, repeat: 1, ease: 'power1.inOut'})
+    .from(msg.querySelectorAll('.lk, time'), {opacity: 0, y: 6, duration: .3, stagger: .08}, '-=.2');
+  };
+
+  /* só roda quando o celular está visível */
+  let onScreen = true;
+  new IntersectionObserver(([e]) => onScreen = e.isIntersecting).observe(dev);
+  const whenVisible = async () => { while (!onScreen || document.hidden) await wait(.4); };
+
+  chatEl.replaceChildren();
+  /* abertura: título, sublinhado manuscrito, aro e celular */
+  const swoosh = document.querySelector('.hero h1 .hand path');
+  const len = swoosh.getTotalLength();
+  gsap.timeline({defaults: {ease: 'power3.out'}})
+   .from('.hero .eyebrow, .hero h1, .hero .lead, .hero .act, .hero .perks li, .hero .stores', {y: 26, opacity: 0, duration: .8, stagger: .08})
+   .fromTo(swoosh, {strokeDasharray: len, strokeDashoffset: len}, {strokeDashoffset: 0, duration: .7, ease: 'power2.inOut'}, .55)
+   .from('.phone > .halo', {scale: .6, opacity: 0, duration: 1.2}, 0)
+   .from('.podium', {scaleX: .4, opacity: 0, duration: .9}, .1)
+   .from('.sticker', {scale: 0, rotation: -60, duration: .6, ease: 'back.out(2)'}, .9);
+  gsap.from(dev, {y: 90, opacity: 0, rotation: 9, duration: 1.1, ease: 'power3.out',
+   onComplete: () => gsap.to(dev, {y: -14, rotation: 1, duration: 3, ease: 'sine.inOut', yoyo: true, repeat: -1})});
+
+  (async () => {
+   let i = 0, minutes = 8 * 60 + 12;
+   await wait(.7);
+   for (;;) {
+    await whenVisible();
+    const typing = document.createElement('div');
+    typing.className = 'typing';
+    typing.innerHTML = '<i></i><i></i><i></i>';
+    sub.textContent = 'digitando…';
+    flip(() => chatEl.append(typing));
+    gsap.from(typing, {opacity: 0, scale: .5, transformOrigin: '0% 100%', duration: .35, ease: 'back.out(2)'});
+    await wait(1 + Math.random() * .7);
+
+    const data = chatMsgs[i++ % chatMsgs.length];
+    const msg = bubble(data, hhmm(minutes));
+    minutes += 6 + Math.floor(Math.random() * 35);
+    sub.textContent = subTxt;
+    flip(() => typing.replaceWith(msg));
+    reveal(msg, data[3], data[4]);
+    while (chatEl.children.length > 6) chatEl.firstElementChild.remove();
+    await wait(2.8);
+   }
+  })();
+ }
+
+ /* animações */
+ const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+ if (!calm && 'IntersectionObserver' in window) {
+  document.documentElement.classList.add('anim');
+  const els = document.querySelectorAll('.band:not(.hero) h2, .band:not(.hero) .lead, .pc, .ft, .st, .prod, .chip, details, .punch, .row');
+  els.forEach((el, i) => { el.classList.add('rv'); el.style.transitionDelay = ((i % 4) * 80) + 'ms'; });
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { const t = e.target; t.classList.add('on'); io.unobserve(t); setTimeout(() => { t.classList.remove('rv','on'); t.style.transitionDelay = ''; }, 1100); } }), {threshold: .12});
+  els.forEach(el => io.observe(el));
+  const bars = document.getElementById('rows');
+  const io2 = new IntersectionObserver(es => { if (es[0].isIntersecting) { bars.classList.add('on'); io2.disconnect(); } }, {threshold: .3});
+  io2.observe(bars);
+  setTimeout(() => { els.forEach(el => el.classList.add('on')); bars.classList.add('on'); }, 6000);
+  let hold = false;
+  ['mouseenter','focusin','touchstart'].forEach(ev => track.addEventListener(ev, () => hold = true, {passive:true}));
+  ['mouseleave','focusout'].forEach(ev => track.addEventListener(ev, () => hold = false));
+  setInterval(() => {
+   if (hold || document.hidden) return;
+   if (track.scrollLeft + track.clientWidth >= track.scrollWidth - 8) track.scrollTo({left:0, behavior:'smooth'}); else step(1);
+  }, 3200);
+ }
+
+ /* menu em pílula: marca a seção visível */
+ const pills = [...document.querySelectorAll('.pills a')];
+ const secs = pills.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+ const mark = () => {
+  const y = scrollY + innerHeight * .35;
+  let cur = secs[0];
+  for (const s of secs) if (s.offsetTop <= y) cur = s;
+  pills.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + cur.id));
+ };
+ addEventListener('scroll', mark, {passive: true});
+ mark();
+}

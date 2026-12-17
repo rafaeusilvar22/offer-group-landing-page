@@ -1,0 +1,33 @@
+OFERTAMAN - Landing page
+
+Estrutura:
+  index.html        página (todo o texto fica aqui, para o Google e o Bing lerem)
+  css/style.css     estilos
+  js/script.js      link do grupo, carrossel, animações (GSAP) e mensagens do celular
+  img/              logo, ícones, imagem de compartilhamento e fotos dos produtos
+  robots.txt        regras para os robôs de busca
+  sitemap.xml       lista de páginas para o Google e o Bing
+  site.webmanifest  nome e ícones do site
+
+ANTES DE PUBLICAR:
+1. ENDEREÇO DO SITE: quando tiver o domínio, troque "https://SEU-DOMINIO.com.br/"
+   pelo endereço real em: index.html, robots.txt e sitemap.xml
+   (use "localizar e substituir" no editor; em index.html aparece várias vezes).
+2. Link do grupo: já está em index.html (botões) e em js/script.js (LINK_DO_GRUPO).
+   Se mudar, troque nos dois lugares.
+
+DEPOIS DE PUBLICAR (SEO):
+1. Google Search Console (search.google.com/search-console): adicione o domínio
+   e envie o sitemap: https://SEU-DOMINIO/sitemap.xml
+2. Bing Webmaster Tools (bing.com/webmasters): importe do Search Console
+   ou adicione o site e envie o mesmo sitemap.
+3. Teste a prévia de compartilhamento colando o link no WhatsApp.
+4. Sempre que mudar o conteúdo, atualize a data <lastmod> em sitemap.xml.
+
+Conteúdo:
+- Vitrine, comparativo, categorias e perguntas frequentes: direto no index.html.
+  Ao mudar uma pergunta frequente, mude também o bloco "FAQPage" no <head>.
+- Mensagens animadas do celular: lista "chatMsgs" em js/script.js.
+
+Hospedagem grátis: arraste a pasta inteira no Netlify Drop (app.netlify.com/drop),
+ou use Vercel / GitHub Pages.

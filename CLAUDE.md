@@ -1,0 +1,57 @@
+# CLAUDE.md
+
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+
+## What this is
+
+A single-page landing site (pt-BR) for "Ofertaman", a WhatsApp group that posts deals from Shopee, Amazon and Mercado Livre. Plain static HTML/CSS/JS: no build step, no package manager, no tests. The only dependency is GSAP 3.13, loaded from jsDelivr in `index.html`. All user-facing copy is Brazilian Portuguese; `LEIA-ME.txt` is the owner-facing readme.
+
+## Preview
+
+```sh
+python3 -m http.server 8765 --bind 127.0.0.1   # then open http://127.0.0.1:8765/
+node -e "new Function(require('fs').readFileSync('js/script.js','utf8'))"   # quick syntax check
+```
+
+## Architecture and invariants
+
+**Content lives in `index.html`, behavior lives in `js/script.js`.** Every section's text (pain cards, features, product showcase, price comparison, categories, FAQ) is static HTML so Google and Bing can index it. Do not move content back into JS-generated `innerHTML`. `script.js` only does the following:
+- sets the group link on `.go` elements
+- runs the showcase carousel (`#track`, `#prev`/`#next`, auto-advance)
+- runs the scroll reveal (`.rv`/`.on` classes, plus `.rows.on` for the comparison bars)
+- highlights the pill nav item for the visible section
+- runs the GSAP hero intro and the animated WhatsApp chat in the phone
+
+**Values duplicated across files (keep them in sync):**
+- WhatsApp invite link: in the `href` of every `a.go` in `index.html` *and* in `LINK_DO_GRUPO` in `script.js`.
+- FAQ: the `<details>` in `#faqs` *and* the `FAQPage` block of the JSON-LD in `<head>`.
+- Site URL: the placeholder `https://SEU-DOMINIO.com.br/` appears in `index.html` (canonical, og/twitter, JSON-LD), `robots.txt` and `sitemap.xml`. No domain exists yet.
+- Products appear in the showcase HTML and, separately, in `chatMsgs` in `script.js` (the phone chat messages).
+- Prices are illustrative. Never add `Product`/`Offer` structured data for them.
+
+**Phone mock (hero).**
+- The phone frame image is `img/iphone-mock.png`, a 720px copy of `img/apple-iphone13promax-gold-portrait.png`. Its screen area is transparent.
+- `.dev .frame` sits *above* `.scr`, and `.scr` is absolutely positioned with percentages measured from the PNG (`left:11.7%; top:6.2%; width:76.7%; height:87.7%`). If the mock image changes, re-measure those numbers.
+- Inside `.scr`, sizes use `cqw` units (`container-type:inline-size`), so the chat scales with the phone width.
+- The chat messages in the HTML are the fallback for no-JS, reduced motion and a failed GSAP load. When GSAP runs, it clears them and streams `chatMsgs` in a loop. Each message animates in with FLIP so older messages slide up, and old messages are trimmed.
+
+**Animation guards.**
+- All GSAP code runs only when `window.gsap` exists and `prefers-reduced-motion` is not set. CSS also disables animations under reduced motion.
+- The scroll-reveal selector excludes `.hero` on purpose: GSAP `from()` tweens on hero elements would conflict with the `.rv` opacity/transform.
+
+**Brand guide (given by the owner).**
+- Slogan: "O herói dos bons preços!". It appears next to the mascot in the `#como` panel, in the footer, in the JSON-LD `slogan` and in `og-image.jpg`.
+- Primary color: `#C8F25A` (`--lime`). Secondary color: `#111B36` (`--navy`).
+- Character: a superhero who finds the best deals. Copy can speak of him as "o herói" / "ele".
+
+**Design tokens (`css/style.css` `:root`).**
+- `--night` (`#080d1c`, page background) and `--navy2` are darker/lighter steps of the secondary color. The translucent `rgb(200 242 90/…)` and `rgb(17 27 54/…)` values in the CSS are these same brand colors.
+- Lime means "action" (CTAs, active states). Discount badges are navy with lime text. WhatsApp green is used only inside the phone mock.
+- Fonts: Bricolage Grotesque for display, Inter for body, Caveat Brush for the handwritten `.hand` accent words.
+- Recurring decorative pieces: `.halo` (the glowing ring) and `.panel`/`.punch` (glass panels).
+- The design is dark-only.
+
+**Images.**
+- The logo is `img/ofertaman-logomarca.webp` (transparent background, used directly). Favicons, `icon-192/512.png`, `apple-touch-icon.png` and the chat avatar `avatar.png` are crops of the mascot's face; `og-image.jpg` (1200×630) shows the full logo. All are generated from the logo, so regenerate them if it changes.
+- WebP cannot be written on this machine (`sips` reads it only), so new assets are PNG or JPEG.
+- `img/logo.webp` and `img/clube-da-promo-logomarca.png` are old logos (the site used to be called Clube da Promo) and are no longer referenced.
