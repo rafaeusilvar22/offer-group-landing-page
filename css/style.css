@@ -68,7 +68,9 @@ img,svg{max-width:100%}
 .peek:hover .dot{transform:translateY(3px)}
 .peek b{display:block;font:700 16px/1.2 var(--display)}
 .peek small{color:var(--mut);font-size:13.5px}
-.perks{list-style:none;padding:0;margin-top:40px;display:flex;flex-wrap:wrap;gap:16px 26px}
+.perks-wrap{margin-top:40px}
+.perks{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:16px 26px}
+.perks .clone{display:none}
 .perks li{display:flex;align-items:center;gap:10px;font-size:13.5px;line-height:1.25;color:var(--mut)}
 .perks b{display:block;color:var(--ink);font-weight:600}
 .ic{width:42px;height:42px;border-radius:50%;border:1px solid rgb(200 242 90/.35);display:grid;place-items:center;flex:none;color:var(--lime)}
@@ -246,7 +248,17 @@ footer .slogan{font-size:24px;margin:-4px 0 10px;transform:rotate(-3deg);transfo
  .dock{display:block}
  .top .cta{display:none}
  footer{padding-bottom:100px}
- .hero .act .cta{width:100%}
+ /* vantagens viram letreiro infinito: o JS duplica os itens (.clone) e a faixa anda metade da largura */
+ .perks-wrap{overflow:hidden;margin-inline:calc(-1 * max(5vw,16px));-webkit-mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+ .perks{flex-wrap:nowrap;width:max-content;gap:0;animation:perks 16s linear infinite}
+ .perks li{flex:none;padding-right:30px}
+ .perks .clone{display:flex}
+ .perks-wrap:active .perks{animation-play-state:paused}
+ .hero h1{font-size:min(40px,10.2vw)}
+ .eyebrow::after{display:none}
+ .stores{font-size:12.5px;gap:6px;margin-top:24px}
+ .stores b{padding:4px 10px;font-size:12px}
+ .hero .act{display:none} /* no celular a barra fixa "Entrar no grupo grátis" já faz esse papel */
  .head .rule{display:none}
  .head{justify-content:space-between}
 }
@@ -255,6 +267,7 @@ footer .slogan{font-size:24px;margin:-4px 0 10px;transform:rotate(-3deg);transfo
 .cta::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(110deg,transparent 30%,rgb(255 255 255/.6) 50%,transparent 70%);transform:translateX(-120%);animation:shine 4s ease-in-out infinite}
 @keyframes shine{0%,60%{transform:translateX(-120%)}90%,100%{transform:translateX(120%)}}
 .cta.big,.dock .cta{animation:pulse 2.4s ease-out infinite}
+@keyframes perks{to{transform:translateX(-50%)}}
 @keyframes pulse{0%{box-shadow:0 0 0 0 rgb(200 242 90/.5)}70%{box-shadow:0 0 0 18px rgb(200 242 90/0)}100%{box-shadow:0 0 0 0 rgb(200 242 90/0)}}
 .prod .off{animation:tag 2.6s ease-in-out infinite}
 @keyframes tag{0%,100%{transform:rotate(0)}10%{transform:rotate(-8deg) scale(1.1)}20%{transform:rotate(6deg) scale(1.1)}30%{transform:rotate(0) scale(1)}}
@@ -263,3 +276,4 @@ html.anim .rows:not(.on) .b.deal{transform:scaleX(0)}
 html.anim .rv{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s ease}
 html.anim .rv.on{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}html.anim .rv{opacity:1;transform:none}html.anim .rows .b.deal{transform:none}}
+@media(prefers-reduced-motion:reduce) and (max-width:640px){.perks-wrap{overflow:visible;margin-inline:0;-webkit-mask:none;mask:none}.perks{flex-wrap:wrap;width:auto;gap:16px 26px}.perks li{padding-right:0}.perks .clone{display:none}}

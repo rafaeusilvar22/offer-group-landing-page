@@ -7,6 +7,10 @@
  for (const a of document.querySelectorAll('.go')) { a.href = LINK_DO_GRUPO; a.target = '_blank'; a.rel = 'noopener'; }
  for (const b of document.querySelectorAll('.brand')) b.textContent = NOME;
 
+ /* vantagens do topo: cópias para o letreiro infinito do celular (o CSS só mostra .clone até 640px) */
+ const perks = document.querySelector('.perks');
+ if (perks) for (const li of [...perks.children]) { const c = li.cloneNode(true); c.classList.add('clone'); c.setAttribute('aria-hidden', 'true'); perks.append(c); }
+
  /* conteúdo (dores, recursos, vitrine, comparativo, categorias, FAQ) fica direto no index.html, para o Google e o Bing lerem */
  const brl0 = v => 'R$ ' + v.toLocaleString('pt-BR');
  const track = document.getElementById('track');
@@ -77,7 +81,7 @@
   const swoosh = document.querySelector('.hero h1 .hand path');
   const len = swoosh.getTotalLength();
   gsap.timeline({defaults: {ease: 'power3.out'}})
-   .from('.hero .eyebrow, .hero h1, .hero .lead, .hero .act, .hero .perks li, .hero .stores', {y: 26, opacity: 0, duration: .8, stagger: .08})
+   .from('.hero .eyebrow, .hero h1, .hero .lead, .hero .act, .hero .perks-wrap, .hero .stores', {y: 26, opacity: 0, duration: .8, stagger: .08})
    .fromTo(swoosh, {strokeDasharray: len, strokeDashoffset: len}, {strokeDashoffset: 0, duration: .7, ease: 'power2.inOut'}, .55)
    .from('.phone > .halo', {scale: .6, opacity: 0, duration: 1.2}, 0)
    .from('.podium', {scaleX: .4, opacity: 0, duration: .9}, .1)
