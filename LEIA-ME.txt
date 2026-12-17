@@ -8,19 +8,26 @@ Estrutura:
   robots.txt        regras para os robôs de busca
   sitemap.xml       lista de páginas para o Google e o Bing
   site.webmanifest  nome e ícones do site
+  404.html          página de "não encontrado" (não aparece no Google)
+  a33ce24e...txt    chave do IndexNow (avisa o Bing quando o site muda). Não apague.
 
 ANTES DE PUBLICAR:
-1. ENDEREÇO DO SITE: quando tiver o domínio, troque "https://SEU-DOMINIO.com.br/"
-   pelo endereço real em: index.html, robots.txt e sitemap.xml
-   (use "localizar e substituir" no editor; em index.html aparece várias vezes).
+1. ENDEREÇO DO SITE: https://ofertaman.com.br/ (já configurado em index.html,
+   robots.txt e sitemap.xml). Na hospedagem, ative HTTPS e faça
+   www.ofertaman.com.br redirecionar para ofertaman.com.br (sem www).
 2. Link do grupo: já está em index.html (botões) e em js/script.js (LINK_DO_GRUPO).
    Se mudar, troque nos dois lugares.
 
 DEPOIS DE PUBLICAR (SEO):
-1. Google Search Console (search.google.com/search-console): adicione o domínio
-   e envie o sitemap: https://SEU-DOMINIO/sitemap.xml
+1. Google Search Console (search.google.com/search-console): adicione a
+   propriedade do tipo "Domínio" com ofertaman.com.br (a verificação é um
+   registro TXT no DNS, onde você registrou o domínio). Depois envie o sitemap:
+   https://ofertaman.com.br/sitemap.xml e use "Inspeção de URL" > "Solicitar
+   indexação" na página inicial.
 2. Bing Webmaster Tools (bing.com/webmasters): importe do Search Console
    ou adicione o site e envie o mesmo sitemap.
+   Quando mudar o site, avise o Bing (e outros buscadores) abrindo no navegador:
+   https://api.indexnow.org/indexnow?url=https://ofertaman.com.br/&key=a33ce24e159a8ba5101689d851e537ad
 3. Teste a prévia de compartilhamento colando o link no WhatsApp.
 4. Sempre que mudar o conteúdo, atualize a data <lastmod> em sitemap.xml.
 

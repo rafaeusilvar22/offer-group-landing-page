@@ -25,7 +25,10 @@ node -e "new Function(require('fs').readFileSync('js/script.js','utf8'))"   # qu
 **Values duplicated across files (keep them in sync):**
 - WhatsApp invite link: in the `href` of every `a.go` in `index.html` *and* in `LINK_DO_GRUPO` in `script.js`.
 - FAQ: the `<details>` in `#faqs` *and* the `FAQPage` block of the JSON-LD in `<head>`.
-- Site URL: the placeholder `https://SEU-DOMINIO.com.br/` appears in `index.html` (canonical, og/twitter, JSON-LD), `robots.txt` and `sitemap.xml`. No domain exists yet.
+- Site URL: `https://ofertaman.com.br/` (no www, trailing slash) appears in `index.html` (canonical, og/twitter, JSON-LD), `robots.txt` and `sitemap.xml`.
+- Last-modified date: `<lastmod>` in `sitemap.xml` and `dateModified` in the WebPage JSON-LD. Bump both when content changes.
+- `a33ce24e159a8ba5101689d851e537ad.txt` at the root is the IndexNow key file (its content is the key). Keep it.
+- `404.html` uses root-absolute paths (`/css/...`, `/img/...`) because hosts serve it from any URL depth.
 - Products appear in the showcase HTML and, separately, in `chatMsgs` in `script.js` (the phone chat messages).
 - Prices are illustrative. Never add `Product`/`Offer` structured data for them.
 
