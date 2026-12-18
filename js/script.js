@@ -5,6 +5,10 @@
  /* ========================== */
 
  for (const a of document.querySelectorAll('.go')) { a.href = LINK_DO_GRUPO; a.target = '_blank'; a.rel = 'noopener'; }
+ /* conversão do Google Ads: conta o clique em qualquer link do grupo (a tag fica no <head> do index.html) */
+ for (const a of document.querySelectorAll('.go')) a.addEventListener('click', () => {
+  if (typeof window.gtag === 'function') window.gtag('event', 'conversion', { send_to: 'AW-369195460/zvnUCJiY8fsCEMTzhbAB' });
+ });
  for (const b of document.querySelectorAll('.brand')) b.textContent = NOME;
 
  /* vantagens do topo: cópias para o letreiro infinito do celular (o CSS só mostra .clone até 640px) */
