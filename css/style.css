@@ -227,6 +227,8 @@ footer{border-top:1px solid var(--line);color:var(--mut);padding:40px max(5vw,16
 footer .in{display:grid;gap:10px}
 footer img{width:150px;height:auto}
 footer .slogan{font-size:24px;margin:-4px 0 10px;transform:rotate(-3deg);transform-origin:left}
+.insta{position:relative;display:inline-flex;align-items:center;gap:8px;min-height:44px;color:var(--ink);font-size:15px;font-weight:600;text-decoration:none}
+.insta:hover{color:var(--lime);text-decoration:underline}
 
 /* barra fixa no celular */
 .dock{position:fixed;left:12px;right:12px;bottom:12px;z-index:30;display:none}
