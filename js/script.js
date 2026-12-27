@@ -116,9 +116,24 @@
    .fromTo(swoosh, {strokeDasharray: len, strokeDashoffset: len}, {strokeDashoffset: 0, duration: .7, ease: 'power2.inOut'}, .55)
    .from('.phone > .halo', {scale: .6, opacity: 0, duration: 1.2}, 0)
    .from('.podium', {scaleX: .4, opacity: 0, duration: .9}, .1)
-   .from('.sticker', {scale: 0, rotation: -60, duration: .6, ease: 'back.out(2)'}, .9));
+   .from('.sticker', {scale: 0, rotation: -60, duration: .6, ease: 'back.out(2)'}, .9)
+   .from('.tags span', {scale: 0, duration: .6, stagger: .15, ease: 'back.out(2.4)'}, 1.1));
   intro.push(gsap.from(dev, {y: 90, opacity: 0, rotation: 9, duration: 1.1, ease: 'power3.out',
    onComplete: () => gsap.to(dev, {y: -14, rotation: 1, duration: 3, ease: 'sine.inOut', yoyo: true, repeat: -1})}));
+
+  /* o celular inclina na direção do mouse (só rotationX/Y; y e rotation são da flutuação) */
+  if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
+   const hero = document.querySelector('.hero');
+   gsap.set(dev, {transformPerspective: 900});
+   const rx = gsap.quickTo(dev, 'rotationX', {duration: .7, ease: 'power3.out'}), ry = gsap.quickTo(dev, 'rotationY', {duration: .7, ease: 'power3.out'});
+   hero.addEventListener('pointermove', e => {
+    if (still) return;
+    const r = hero.getBoundingClientRect();
+    ry(((e.clientX - r.left) / r.width - .5) * 22);
+    rx((.5 - (e.clientY - r.top) / r.height) * 14);
+   });
+   hero.addEventListener('pointerleave', () => { if (!still) { rx(0); ry(0); } });
+  }
 
   (async () => {
    let i = 0, minutes = 8 * 60 + 12;
@@ -149,14 +164,32 @@
  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
  if (!calm && 'IntersectionObserver' in window) {
   document.documentElement.classList.add('anim');
-  const els = document.querySelectorAll('.band:not(.hero) h2, .band:not(.hero) .lead, .pc, .ft, .st, .prod, .chip, details, .punch, .row');
-  els.forEach((el, i) => { el.classList.add('rv'); el.style.transitionDelay = ((i % 4) * 80) + 'ms'; });
-  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { const t = e.target; t.classList.add('on'); io.unobserve(t); setTimeout(() => { t.classList.remove('rv','on'); t.style.transitionDelay = ''; }, 1100); } }), {threshold: .12});
+  const els = document.querySelectorAll('.band:not(.hero) h2, .band:not(.hero) .lead, .pc, .ft, .st, .prod, .chip, details, .punch, .row, .mascot');
+  /* atraso em cascata pela posição entre os irmãos */
+  const lag = el => { const n = [...el.parentNode.children].indexOf(el); return el.matches('.chip') ? n * 45 : el.matches('.pc, .st') ? n % 3 * 110 : el.matches('.ft, .prod') ? n % 4 * 90 : 0; };
+  els.forEach(el => { el.classList.add('rv'); el.style.transitionDelay = lag(el) + 'ms'; });
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { const t = e.target; t.classList.add('on'); io.unobserve(t); setTimeout(() => { t.classList.remove('rv','on'); t.style.transitionDelay = ''; }, 1800); } }), {threshold: .12});
   els.forEach(el => io.observe(el));
   const bars = document.getElementById('rows');
-  const io2 = new IntersectionObserver(es => { if (es[0].isIntersecting) { bars.classList.add('on'); io2.disconnect(); } }, {threshold: .3});
+  /* selos do comparativo contam de 0 até o desconto junto com a barra */
+  const count = () => bars.querySelectorAll('.b.deal [aria-hidden]').forEach((s, i) => {
+   const txt = s.textContent, end = parseInt(txt, 10), t0 = performance.now() + i * 120;
+   const tick = now => {
+    const p = still ? 1 : Math.min(1, Math.max(0, (now - t0) / 1300));
+    s.textContent = p < 1 ? '-' + Math.round(-end * (1 - (1 - p) ** 3)) + '%' : txt;
+    if (p < 1) requestAnimationFrame(tick);
+   };
+   requestAnimationFrame(tick);
+  });
+  const io2 = new IntersectionObserver(es => { if (es[0].isIntersecting) { bars.classList.add('on'); count(); io2.disconnect(); } }, {threshold: .3});
   io2.observe(bars);
-  setTimeout(() => { els.forEach(el => el.classList.add('on')); bars.classList.add('on'); }, 6000);
+  /* luz que segue o mouse nos cartões */
+  document.querySelectorAll('.pc, .ft, .st').forEach(c => c.addEventListener('pointermove', e => {
+   if (still) return;
+   const r = c.getBoundingClientRect();
+   c.style.setProperty('--mx', e.clientX - r.left + 'px');
+   c.style.setProperty('--my', e.clientY - r.top + 'px');
+  }));
   let hold = false;
   ['mouseenter','focusin','touchstart'].forEach(ev => track.addEventListener(ev, () => hold = true, {passive:true}));
   ['mouseleave','focusout'].forEach(ev => track.addEventListener(ev, () => hold = false));

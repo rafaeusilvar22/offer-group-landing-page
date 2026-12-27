@@ -41,6 +41,9 @@ node -e "new Function(require('fs').readFileSync('js/script.js','utf8'))"   # qu
 
 **Animation guards.**
 - All GSAP code runs only when `window.gsap` exists and `prefers-reduced-motion` is not set. CSS also disables animations under reduced motion.
+- Scroll reveal: each block type sets its own entrance in CSS through `--from` (and `--ease`). Never move the observed element fully outside a clipping parent, or the IntersectionObserver won't fire (the mascot flies in through its `img`, not the observed `.mascot`). Do not add a timeout that reveals everything: it kills the effect for anyone who scrolls late.
+- Continuous CSS floats use the `translate` property, leaving `transform` to entrances. On hero `.tags`, GSAP animates the `span` and CSS animates the `b`: do not put both on one element.
+- The comparison bars grow by `width`, and `count()` in `script.js` counts the badge percentage up at the same time.
 - The scroll-reveal selector excludes `.hero` on purpose: GSAP `from()` tweens on hero elements would conflict with the `.rv` opacity/transform.
 
 **Accessibility (target WCAG 2.2 AA).**
