@@ -17,6 +17,7 @@ node -e "new Function(require('fs').readFileSync('js/script.js','utf8'))"   # qu
 
 **Content lives in `index.html`, behavior lives in `js/script.js`.** Every section's text (pain cards, features, product showcase, price comparison, categories, FAQ) is static HTML so Google and Bing can index it. Do not move content back into JS-generated `innerHTML`. `script.js` only does the following:
 - sets the group link on `.go` elements
+- reports clicks on `.go` links as conversions: Google Ads `conversion` and Meta Pixel `Lead` (base tags are in the `<head>` of `index.html`)
 - runs the showcase carousel (`#track`, `#prev`/`#next`, auto-advance)
 - runs the scroll reveal (`.rv`/`.on` classes, plus `.rows.on` for the comparison bars)
 - highlights the pill nav item for the visible section

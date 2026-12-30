@@ -5,9 +5,10 @@
  /* ========================== */
 
  for (const a of document.querySelectorAll('.go')) { a.href = LINK_DO_GRUPO; a.target = '_blank'; a.rel = 'noopener'; }
- /* conversão do Google Ads: conta o clique em qualquer link do grupo (a tag fica no <head> do index.html) */
+ /* conversões do Google Ads e do Meta Pixel (Lead): contam o clique em qualquer link do grupo (as tags ficam no <head> do index.html) */
  for (const a of document.querySelectorAll('.go')) a.addEventListener('click', () => {
   if (typeof window.gtag === 'function') window.gtag('event', 'conversion', { send_to: 'AW-369195460/zvnUCJiY8fsCEMTzhbAB' });
+  if (typeof window.fbq === 'function') window.fbq('track', 'Lead', { content_name: 'Grupo WhatsApp' });
  });
  for (const b of document.querySelectorAll('.brand')) b.textContent = NOME;
 
