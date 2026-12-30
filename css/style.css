@@ -346,3 +346,17 @@ html.still *,html.still *::before,html.still *::after{animation:none!important;t
 html.still{scroll-behavior:auto}
 @media(max-width:640px){html.still .perks-wrap{overflow:visible;margin-inline:0;-webkit-mask:none;mask:none}html.still .perks{flex-wrap:wrap;width:auto;gap:16px 26px;transform:none}html.still .perks li{padding-right:0}html.still .perks .clone{display:none}}
 @media(forced-colors:active){.cta,.chip,.pills a,.nav2 button,.motion{border:1px solid ButtonText}.hand svg path{stroke:CanvasText}}
+
+/* política de privacidade (modal) */
+.priv-a{display:inline-block;padding:4px 0}
+.priv{width:min(600px,calc(100vw - 32px));max-height:min(85vh,720px);max-height:min(85dvh,720px);margin:auto;padding:0;overflow:auto;overscroll-behavior:contain;border:1px solid var(--line);border-radius:var(--r-md);background:var(--navy);color:var(--ink);font-size:15px}
+.priv::backdrop{background:rgb(8 13 28/.8)}
+.priv-in{padding:0 clamp(20px,4vw,30px) 26px;display:grid;gap:14px}
+.priv-top{position:sticky;top:0;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 0 12px;background:var(--navy)}
+.priv h2{font-size:clamp(22px,3vw,27px)}
+.priv-x{flex:none;width:44px;height:44px;display:grid;place-items:center;padding:0;border:0;border-radius:50%;background:rgb(255 255 255/.08);color:var(--ink);cursor:pointer}
+.priv-x:hover{background:rgb(255 255 255/.16)}
+.priv-x:focus-visible{outline-offset:-3px}
+.priv-d{color:var(--mut);font-size:13.5px}
+.priv-tel{position:relative;color:var(--lime);font-weight:700;white-space:nowrap}
+html:has(.priv[open]){overflow:hidden}

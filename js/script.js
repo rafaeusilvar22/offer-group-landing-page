@@ -12,6 +12,18 @@
  });
  for (const b of document.querySelectorAll('.brand')) b.textContent = NOME;
 
+ /* política de privacidade: abre pelo rodapé ou pelo endereço /#privacidade */
+ const priv = document.getElementById('privacidade');
+ if (priv && priv.showModal) {
+  document.querySelector('.priv-a').addEventListener('click', e => { e.preventDefault(); priv.showModal(); });
+  priv.querySelector('.priv-x').addEventListener('click', () => priv.close());
+  priv.addEventListener('click', e => { if (e.target === priv) priv.close(); });
+  const openByHash = () => { if (location.hash === '#privacidade' && !priv.open) priv.showModal(); };
+  addEventListener('hashchange', openByHash);
+  priv.addEventListener('close', () => { if (location.hash === '#privacidade') history.replaceState(null, '', location.pathname + location.search); });
+  openByHash();
+ }
+
  /* vantagens do topo: cópias para o letreiro infinito do celular (o CSS só mostra .clone até 640px) */
  const perks = document.querySelector('.perks');
  if (perks) for (const li of [...perks.children]) { const c = li.cloneNode(true); c.classList.add('clone'); c.setAttribute('aria-hidden', 'true'); perks.append(c); }

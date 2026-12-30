@@ -18,6 +18,7 @@ node -e "new Function(require('fs').readFileSync('js/script.js','utf8'))"   # qu
 **Content lives in `index.html`, behavior lives in `js/script.js`.** Every section's text (pain cards, features, product showcase, price comparison, categories, FAQ) is static HTML so Google and Bing can index it. Do not move content back into JS-generated `innerHTML`. `script.js` only does the following:
 - sets the group link on `.go` elements
 - reports clicks on `.go` links as conversions: Google Ads `conversion` and Meta Pixel `Lead` (base tags are in the `<head>` of `index.html`)
+- opens and closes the privacy policy modal (`#privacidade`)
 - runs the showcase carousel (`#track`, `#prev`/`#next`, auto-advance)
 - runs the scroll reveal (`.rv`/`.on` classes, plus `.rows.on` for the comparison bars)
 - highlights the pill nav item for the visible section
@@ -29,6 +30,7 @@ node -e "new Function(require('fs').readFileSync('js/script.js','utf8'))"   # qu
 - Site URL: `https://ofertaman.com.br/` (no www, trailing slash) appears in `index.html` (canonical, og/twitter, JSON-LD), `robots.txt` and `sitemap.xml`.
 - Last-modified date: `<lastmod>` in `sitemap.xml` and `dateModified` in the WebPage JSON-LD. Bump both when content changes.
 - `a33ce24e159a8ba5101689d851e537ad.txt` at the root is the IndexNow key file (its content is the key). Keep it.
+- Privacy policy: the `<dialog id="privacidade">` in `index.html` (opened from the footer or by the URL `/#privacidade`; kept short on purpose) names the trackers, cookies and third-party hosts the site uses. Update it and its visible date when any of those change.
 - `404.html` uses root-absolute paths (`/css/...`, `/img/...`) because hosts serve it from any URL depth.
 - Products appear in the showcase HTML and, separately, in `chatMsgs` in `script.js` (the phone chat messages).
 - Cache-busting: `css/style.css?v=…` and `js/script.js?v=…` in `index.html` (CSS also in `404.html`). Bump the date whenever CSS or JS changes, or phones mix new HTML with cached old CSS (e.g. `.sr-only` text showing).
