@@ -73,7 +73,15 @@
   if (lista.length < 3) return;
   track.replaceChildren(...lista.map(cartao));
   track.scrollLeft = 0;
-  const nota = document.querySelector('#vitrine .small');
+  /* com ofertas ao vivo, o título fala de agora (o HTML guarda o texto dos cartões ilustrativos) */
+  const vit = document.getElementById('vitrine');
+  const h2 = vit.querySelector('.head h2'), sub = vit.querySelector('.sub');
+  if (h2) h2.textContent = 'Acabou de sair no grupo';
+  const min = d.atualizado_em ? Math.round((Date.now() - Date.parse(d.atualizado_em)) / 60000) : NaN;
+  const ha = !(min >= 0) ? '' : min < 2 ? ' Atualizado agora.' : min < 60 ? ' Atualizado há ' + min + ' min.' : min < 1440 ? ' Atualizado há ' + Math.round(min / 60) + ' h.' : '';
+  if (sub) sub.textContent = 'As últimas ofertas e cupons que mandamos no grupo. Oferta boa acaba rápido: quem está no grupo fica sabendo na hora.' + ha;
+  track.setAttribute('aria-label', 'Últimas ofertas do grupo. Use as setas do teclado para navegar.');
+  const nota = vit.querySelector('.small');
   if (nota) nota.textContent = 'Preços de quando a oferta saiu no grupo: podem ter mudado. Alguns links são de afiliado: a loja nos paga uma comissão e o preço para você é o mesmo.'
    + (lista.some(o => o.loja === 'amazon') ? ' Como associado da Amazon, recebemos por compras qualificadas.' : '');
  }).catch(() => {});
