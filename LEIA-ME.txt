@@ -35,6 +35,10 @@ Conteúdo:
 - Vitrine, comparativo, categorias e perguntas frequentes: direto no index.html.
   Ao mudar uma pergunta frequente, mude também o bloco "FAQPage" no <head>.
 - Mensagens animadas do celular: lista "chatMsgs" em js/script.js.
+- Vitrine ao vivo: o painel do pega-oferta publica /ofertas.json e as fotos em
+  /ofertas/ direto no Netlify (as 12 últimas ofertas do grupo). Eles não ficam
+  nesta pasta. Se você publicar o site de novo por aqui, a vitrine volta aos
+  cartões de exemplo até o painel republicar (em até uns 20 minutos).
 
 Hospedagem grátis: arraste a pasta inteira no Netlify Drop (app.netlify.com/drop),
 ou use Vercel / GitHub Pages.

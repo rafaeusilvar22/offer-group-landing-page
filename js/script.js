@@ -36,6 +36,48 @@
  document.getElementById('next').onclick = () => step(1);
  track.addEventListener('keydown', e => { if (e.key === 'ArrowRight') step(1); if (e.key === 'ArrowLeft') step(-1); });
 
+ /* vitrine ao vivo: o painel publica /ofertas.json com as últimas ofertas do grupo. Sem o arquivo
+    (ou com erro), ficam os cartões ilustrativos do HTML. Tudo entra por textContent, nunca innerHTML. */
+ const brl = v => 'R$ ' + v.toLocaleString('pt-BR', {minimumFractionDigits: v % 1 ? 2 : 0, maximumFractionDigits: 2});
+ const LOJAS = {mercadolivre: 'Mercado Livre', amazon: 'Amazon', shopee: 'Shopee', aliexpress: 'AliExpress'};
+ const el = (tag, cls, txt) => { const n = document.createElement(tag); if (cls) n.className = cls; if (txt != null) n.textContent = txt; return n; };
+ const linkOk = u => { try { return new URL(u).protocol === 'https:'; } catch { return false; } };
+ const cartao = o => {
+  const art = el('article', 'prod live');
+  const ph = el('div', 'ph');
+  const img = el('img');
+  img.src = o.foto; img.alt = ''; img.loading = 'lazy'; img.decoding = 'async'; img.width = 640; img.height = 640;
+  ph.append(img);
+  if (o.desconto) {
+   const off = el('span', 'off');
+   off.append(el('span', null, '-' + o.desconto + '%'), el('span', 'sr-only', 'desconto de ' + o.desconto + '%'));
+   off.firstChild.setAttribute('aria-hidden', 'true');
+   ph.append(off);
+  }
+  const bd = el('div', 'bd');
+  const h3 = el('h3');
+  const a = el('a', 'lk', o.titulo);
+  a.href = o.link; a.target = '_blank'; a.rel = 'sponsored noopener';
+  a.append(el('span', 'sr-only', ' (abre a loja em nova aba)'));
+  h3.append(a);
+  bd.append(el('span', 'loja', LOJAS[o.loja] || 'Loja'), h3);
+  if (o.preco_antigo) { const s = el('s'); s.append(el('span', 'sr-only', 'de '), brl(o.preco_antigo)); bd.append(s, ' '); }
+  const nw = el('span', 'nw'); nw.append(el('span', 'sr-only', 'por '), brl(o.preco)); bd.append(nw);
+  if (o.cupom) bd.append(el('span', 'cupom', 'Cupom: ' + o.cupom));
+  art.append(ph, bd);
+  return art;
+ };
+ fetch('/ofertas.json', {cache: 'no-cache'}).then(r => r.ok ? r.json() : null).then(d => {
+  const lista = (d && Array.isArray(d.ofertas) ? d.ofertas : []).filter(o => o && typeof o.titulo === 'string' && typeof o.preco === 'number' && o.preco > 0
+   && linkOk(o.link) && /^\/ofertas\/[\w-]+\.jpg$/.test(o.foto)).slice(0, 12);
+  if (lista.length < 3) return;
+  track.replaceChildren(...lista.map(cartao));
+  track.scrollLeft = 0;
+  const nota = document.querySelector('#vitrine .small');
+  if (nota) nota.textContent = 'Preços de quando a oferta saiu no grupo: podem ter mudado. Alguns links são de afiliado: a loja nos paga uma comissão e o preço para você é o mesmo.'
+   + (lista.some(o => o.loja === 'amazon') ? ' Como associado da Amazon, recebemos por compras qualificadas.' : '');
+ }).catch(() => {});
+
  /* ===== celular: mensagens chegando (GSAP) ===== */
  /* [imagem, etiqueta, produto, preço antigo, preço novo, detalhe] — ilustrativos */
  const chatMsgs = [

@@ -140,6 +140,15 @@ img,svg{max-width:100%}
 .prod h3{font-size:16px;line-height:1.3;font-weight:600;font-family:Inter,sans-serif;letter-spacing:0}
 .prod s{color:var(--mut);font-size:14px;margin-top:6px}
 .prod .nw{font:800 26px/1.1 var(--display);color:var(--lime)}
+/* cartões ao vivo (ofertas.json): o cartão inteiro abre a loja pelo link do título */
+.prod.live img{padding:0}
+.prod .loja{font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--mut)}
+.prod.live h3{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.prod .lk{color:inherit;text-decoration:none}
+.prod .lk::after{content:"";position:absolute;inset:0;border-radius:inherit}
+.prod .lk:focus-visible{outline:none}
+.prod:has(.lk:focus-visible){outline:3px solid var(--lime);outline-offset:3px}
+.prod .cupom{justify-self:start;margin-top:6px;font-size:13px;font-weight:600;color:var(--navy);background:var(--lime);padding:3px 8px;border-radius:6px}
 
 /* dor */
 .pain header{max-width:760px}

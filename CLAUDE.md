@@ -20,6 +20,7 @@ node -e "new Function(require('fs').readFileSync('js/script.js','utf8'))"   # qu
 - reports clicks on `.go` links as conversions: Google Ads `conversion` and Meta Pixel `Lead` (base tags are in the `<head>` of `index.html`)
 - opens and closes the privacy policy modal (`#privacidade`)
 - runs the showcase carousel (`#track`, `#prev`/`#next`, auto-advance)
+- swaps the showcase cards for the live ones in `/ofertas.json` (see "Live showcase" below)
 - runs the scroll reveal (`.rv`/`.on` classes, plus `.rows.on` for the comparison bars)
 - highlights the pill nav item for the visible section
 - runs the GSAP hero intro and the animated WhatsApp chat in the phone
@@ -35,6 +36,8 @@ node -e "new Function(require('fs').readFileSync('js/script.js','utf8'))"   # qu
 - Products appear in the showcase HTML and, separately, in `chatMsgs` in `script.js` (the phone chat messages).
 - Cache-busting: `css/style.css?v=…` and `js/script.js?v=…` in `index.html` (CSS also in `404.html`). Bump the date whenever CSS or JS changes, or phones mix new HTML with cached old CSS (e.g. `.sr-only` text showing).
 - Prices are illustrative. Never add `Product`/`Offer` structured data for them.
+
+**Live showcase (`/ofertas.json`).** The pega-oferta panel (a separate project) publishes `/ofertas.json` and the photos in `/ofertas/*.jpg` straight to Netlify with a file-digest deploy: it keeps every other file that is live and only replaces those. They are not in this repo, and a deploy from this repo removes them until the panel's next check (it republishes within ~20 minutes). The JSON is `{atualizado_em, ofertas:[{id, titulo, loja, preco, preco_antigo, desconto, cupom, link, foto, enviada_em}]}`, at most 12 items. `script.js` validates each item (https link, `/ofertas/<name>.jpg` photo, numeric price), builds `.prod.live` cards with `createElement`/`textContent` only (never `innerHTML`: the titles come from third-party groups), and needs at least 3 valid items; otherwise the static illustrative cards stay. The live cards link to the store with `rel="sponsored noopener"` and the note under the carousel switches to the affiliate disclosure (plus the Amazon Associates line when an Amazon offer is shown). The static cards in `index.html` remain the no-JS/SEO fallback: keep them.
 
 **Phone mock (hero).**
 - The phone frame image is `img/iphone-mock.png`, a 720px copy of `img/apple-iphone13promax-gold-portrait.png`. Its screen area is transparent.
