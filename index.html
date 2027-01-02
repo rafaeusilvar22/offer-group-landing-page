@@ -63,7 +63,7 @@ fbq('track', 'PageView');
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Caveat+Brush&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=20270102b">
+<link rel="stylesheet" href="css/style.css?v=20270102c">
 
 <script type="application/ld+json">
 {
@@ -188,6 +188,7 @@ fbq('track', 'PageView');
   <nav class="pills" aria-label="Seções da página">
    <a href="#topo" class="on" aria-current="location">Início</a>
    <a href="#vitrine">Ofertas</a>
+   <a href="#achados" hidden>Vitrine</a>
    <a href="#como">Como funciona</a>
    <a href="#duvidas">Dúvidas</a>
   </nav>
@@ -275,6 +276,19 @@ fbq('track', 'PageView');
    <article class="prod"><div class="ph"><img src="img/bike.webp" alt="Bike elétrica fat GTS M1" loading="lazy" decoding="async" width="640" height="640"><span class="off"><span aria-hidden="true">-33%</span><span class="sr-only">desconto de 33%</span></span></div><div class="bd"><h3>Bike elétrica fat GTS M1</h3><s><span class="sr-only">de </span>R$ 8.999</s> <span class="nw"><span class="sr-only">por </span>R$ 5.990</span></div></article>
   </div>
   <p class="small">Preços ilustrativos. Os valores mudam todo dia e variam por loja.</p>
+ </div>
+</section>
+
+<!-- Vitrine do Ofertaman: categorias dos Produtos vitrine. Fica escondida até o js/script.js ler /produtos/categorias.json (publicado pelo painel) -->
+<section class="band achados" id="achados" hidden>
+ <div class="in">
+  <header class="head">
+   <h2>Vitrine do Ofertaman</h2>
+   <span class="rule" aria-hidden="true"></span>
+  </header>
+  <p class="sub">Produtos escolhidos a dedo, separados por categoria. No grupo você recebe cada um com o menor preço, assim que aparece.</p>
+  <ul class="pv-categorias achados-lista" id="achados-lista"></ul>
+  <p class="achados-todos"><a class="pv-loja-link" href="/produtos/">Ver toda a vitrine</a></p>
  </div>
 </section>
 
@@ -417,6 +431,7 @@ fbq('track', 'PageView');
   <p><a class="insta" href="https://www.instagram.com/ofertamanoficial/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6" fill="currentColor"/></svg>Siga @ofertamanoficial<span class="sr-only"> no Instagram (abre em nova aba)</span></a></p>
   <p>Grupo de divulgação de ofertas e cupons. Alguns links podem ser de afiliado: você não paga nada a mais por isso, e isso ajuda a manter o grupo gratuito. Preços e disponibilidade são definidos pelas lojas e podem mudar a qualquer momento.</p>
   <p>Este site não é afiliado ao WhatsApp, à Shopee, à Amazon nem ao Mercado Livre.</p>
+  <p><a href="/produtos/">Vitrine do Ofertaman: achados por categoria</a></p>
   <p><a class="priv-a" href="#privacidade" aria-haspopup="dialog">Política de Privacidade</a></p>
   <p>© 2026 Ofertaman</p>
  </div>
@@ -439,6 +454,6 @@ fbq('track', 'PageView');
 <div class="dock"><a class="cta go" href="https://chat.whatsapp.com/FfWweKCp7Et1UQgthsBuK5?s=cl&amp;p=i&amp;iam=2" target="_blank" rel="noopener">Entrar no grupo grátis<span class="sr-only"> (abre o WhatsApp em nova aba)</span></a></div>
 
 <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
-<script defer src="js/script.js?v=20261230d"></script>
+<script defer src="js/script.js?v=20270102a"></script>
 </body>
 </html>

@@ -86,6 +86,30 @@
    + (lista.some(o => o.loja === 'amazon') ? ' Como associado da Amazon, recebemos por compras qualificadas.' : '');
  }).catch(() => {});
 
+ /* Vitrine do Ofertaman: as categorias dos Produtos vitrine, que o painel publica em /produtos/categorias.json.
+    Sem o arquivo (catálogo vazio ou logo depois de um deploy pelo Git), a seção e o item do menu continuam escondidos.
+    Só entra foto da Cloudinary e endereço /produtos/<categoria>/; tudo por textContent. */
+ const achados = document.getElementById('achados');
+ if (achados) fetch('/produtos/categorias.json', {cache: 'no-cache'}).then(r => r.ok ? r.json() : null).then(d => {
+  const cats = (d && Array.isArray(d.categorias) ? d.categorias : []).filter(c => c && typeof c.nome === 'string' && c.nome.length <= 80
+   && /^\/produtos\/[a-z0-9-]+\/$/.test(c.url) && typeof c.foto === 'string' && c.foto.startsWith('https://res.cloudinary.com/')
+   && Number.isInteger(c.qtd) && c.qtd > 0).slice(0, 12);
+  if (!cats.length) return;
+  document.getElementById('achados-lista').replaceChildren(...cats.map(c => {
+   const li = el('li');
+   const a = el('a', 'pv-cat');
+   a.href = c.url;
+   const img = el('img');
+   img.src = c.foto; img.alt = ''; img.loading = 'lazy'; img.decoding = 'async'; img.width = 640; img.height = 640;
+   a.append(img, el('span', 'pv-cat-nome', c.nome), el('span', 'pv-cat-qtd', c.qtd + (c.qtd === 1 ? ' achado' : ' achados')));
+   li.append(a);
+   return li;
+  }));
+  achados.hidden = false;
+  const pill = document.querySelector('.pills a[href="#achados"]');
+  if (pill) pill.hidden = false;
+ }).catch(() => {});
+
  /* ===== celular: mensagens chegando (GSAP) ===== */
  /* [imagem, etiqueta, produto, preço antigo, preço novo, detalhe] — ilustrativos */
  const chatMsgs = [

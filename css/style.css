@@ -423,3 +423,8 @@ html:has(.priv[open]){overflow:hidden}
 @media(max-width:640px){.pv-acoes .cta.big{width:100%;font-size:17px;padding:0 20px}.pv-info .pv-loja-link{width:100%}.pv-grade{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.pv-card .cta{font-size:13.5px;padding-inline:10px}.pv-card-titulo{font-size:14.5px}}
 @media(forced-colors:active){.pv-loja-link{border:1px solid ButtonText}}
 @media(prefers-reduced-motion:reduce){.pv-cat,.pv-card-foto img{transition:none}.pv-cat:hover{transform:none}.pv-card:hover .pv-card-foto img{transform:none}}
+/* Vitrine do Ofertaman na home (#achados): mesmos cartões das categorias (.pv-cat); no celular viram uma faixa que rola para o lado */
+.pills a[hidden],.achados[hidden]{display:none}
+.achados-lista{margin-top:34px}
+.achados-todos{margin-top:26px}
+@media(max-width:640px){.achados-lista{grid-auto-flow:column;grid-auto-columns:min(62vw,230px);grid-template-columns:none;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;scrollbar-width:none}.achados-lista::-webkit-scrollbar{display:none}.achados-lista li{scroll-snap-align:start}}
