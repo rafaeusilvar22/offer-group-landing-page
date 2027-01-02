@@ -258,7 +258,7 @@ footer .slogan{font-size:24px;margin:-4px 0 10px;transform:rotate(-3deg);transfo
 @media(max-width:640px){
  .dock{display:block}
  .top .cta{display:none}
- footer{padding-bottom:100px}
+ body:not(.pv-pagina) footer{padding-bottom:100px} /* espaço da .dock, que só existe na home */
  /* vantagens viram letreiro infinito: o JS duplica os itens (.clone) e a faixa anda metade da largura */
  .perks-wrap{overflow:hidden;margin-inline:calc(-1 * max(5vw,16px));-webkit-mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
  .perks{flex-wrap:nowrap;width:max-content;gap:0;animation:perks 16s linear infinite}
