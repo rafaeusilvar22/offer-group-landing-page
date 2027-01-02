@@ -9,6 +9,8 @@ Estrutura:
   sitemap.xml       lista de páginas para o Google e o Bing
   site.webmanifest  nome e ícones do site
   404.html          página de "não encontrado" (não aparece no Google)
+  produtos-modelo.html  modelo das páginas dos Produtos vitrine (o painel usa)
+  js/produtos.js    link do grupo e medições das páginas dos Produtos vitrine
   a33ce24e...txt    chave do IndexNow (avisa o Bing quando o site muda). Não apague.
 
 ANTES DE PUBLICAR:
@@ -42,3 +44,14 @@ Conteúdo:
 
 Hospedagem grátis: arraste a pasta inteira no Netlify Drop (app.netlify.com/drop),
 ou use Vercel / GitHub Pages.
+
+Produtos vitrine (catálogo para anúncios):
+- Categorias e produtos são cadastrados no painel do pega-oferta (menu Onde publico >
+  Produtos vitrine). O painel gera as páginas /produtos/... a partir de
+  produtos-modelo.html e publica no Netlify. As fotos ficam na Cloudinary.
+- Para mudar o visual dessas páginas, edite produtos-modelo.html e o bloco
+  "Produtos vitrine" no fim de css/style.css. Na publicação seguinte o painel
+  gera tudo de novo com o visual novo.
+- Não crie arquivos dentro de uma pasta "produtos" aqui: essas páginas são do painel.
+- Publicar o site por aqui tira as páginas do ar por uns 2 minutos, até o painel
+  publicar de novo (ele confere sozinho).

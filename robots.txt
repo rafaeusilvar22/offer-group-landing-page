@@ -1,4 +1,6 @@
 User-agent: *
 Allow: /
+Disallow: /produtos-modelo.html
 
 Sitemap: https://ofertaman.com.br/sitemap.xml
+Sitemap: https://ofertaman.com.br/sitemap-produtos.xml
